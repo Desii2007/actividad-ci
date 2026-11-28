@@ -1,0 +1,28 @@
+
+name: Validar código HTML
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validar-html:
+    name: Validación de archivos HTML
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validar archivos HTML
+        run: npx --yes html-validate "**/*.html"
